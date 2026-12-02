@@ -1,0 +1,21 @@
+[package]
+name = "screenrust"
+version = "0.16.0"
+edition = "2021"
+publish = false
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "=0.32.3", default-features = false, features = ["default_fonts", "glow"] }
+windows-capture = "=2.0.1"
+xcap = "=0.7.0"
+arboard = { version = "=3.6.1", default-features = false, features = ["image-data"] }
+png = "=0.17.16"
+tray-icon = "=0.21.3"
+
+[build-dependencies]
+winres = "=0.1.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
