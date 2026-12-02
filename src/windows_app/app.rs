@@ -265,7 +265,7 @@
                     egui::vec2(COMPACT_SIZE[0], COMPACT_SIZE[1])));
             }
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(
-                if settings { format!("ScreenRust 016 · {} · {} 0.16.0", self.prefs.language.text("设置"), self.prefs.language.text("版本")) }
+                if settings { format!("ScreenRust 017 · {} · {} 0.17.0", self.prefs.language.text("设置"), self.prefs.language.text("版本")) }
                 else { "ScreenRust".into() }
             ));
             if !settings { self.restore_toolbar_location(ctx); }
@@ -386,7 +386,7 @@
                 if response.dragged() { self.shot_cursor = response.interact_pointer_pos(); }
                 if let (Some(a),Some(b)) = (self.shot_anchor,self.shot_cursor) {
                     let sel = egui::Rect::from_two_pos(a,b);
-                    ui.painter().rect_stroke(sel,0.0,egui::Stroke::new(2.0,egui::Color32::YELLOW),egui::StrokeKind::Middle);
+                    ui.painter().rect_stroke(sel,0.0,egui::Stroke::new(2.0_f32,egui::Color32::YELLOW),egui::StrokeKind::Middle);
                 }
                 if response.drag_stopped() {
                     finished_crop = Some(self.shot_anchor.zip(response.interact_pointer_pos())

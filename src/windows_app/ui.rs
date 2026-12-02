@@ -84,7 +84,7 @@
                     ui.horizontal(|ui| {
                         ui.heading(lang.text("设置"));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            ui.label(format!("ScreenRust  {} 0.16.0", lang.text("版本")));
+                            ui.label(format!("ScreenRust  {} 0.17.0", lang.text("版本")));
                         });
                     });
                 });

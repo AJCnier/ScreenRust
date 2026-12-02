@@ -53,7 +53,7 @@
         ui.painter().line_segment(
             [egui::pos2(rect.left(), rect.center().y),
              egui::pos2(rect.right(), rect.center().y)],
-            egui::Stroke::new(0.5, color),
+            egui::Stroke::new(0.5_f32, color),
         );
     }
 

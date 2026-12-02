@@ -19,7 +19,7 @@
             egui::Button::new("").fill(color).min_size(egui::vec2(TOOL_ICON_SIZE, TOOL_ICON_SIZE)));
         let c = response.rect.center();
         let white = egui::Color32::WHITE;
-        let stroke = egui::Stroke::new(2.4, white);
+        let stroke = egui::Stroke::new(2.4_f32, white);
         let painter = ui.painter();
         match icon {
             ToolIcon::Record => {

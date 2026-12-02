@@ -62,7 +62,7 @@
             v.widgets.active.bg_fill = accent;
             v.widgets.open.bg_fill = hover;
             v.selection.bg_fill = accent;
-            v.selection.stroke = egui::Stroke::new(1.0, C::WHITE);
+            v.selection.stroke = egui::Stroke::new(1.0_f32, C::WHITE);
             v.hyperlink_color = accent;
             v
         }

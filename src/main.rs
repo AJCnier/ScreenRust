@@ -2,7 +2,7 @@
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("ScreenRust016 is a Windows 10/11 desktop application. Build it on Windows.");
+    eprintln!("ScreenRust017 is a Windows 10/11 desktop application. Build it on Windows.");
 }
 
 #[cfg(windows)]

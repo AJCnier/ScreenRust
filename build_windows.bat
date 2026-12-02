@@ -7,7 +7,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo === ScreenRust016: Windows MSVC build ===
+echo === ScreenRust017: Windows MSVC build ===
 cargo fmt --all
 if errorlevel 1 (
   echo Rust formatting failed

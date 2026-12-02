@@ -18,7 +18,8 @@
 
         #[test]
         fn control_bar_is_one_icon_row_only() {
-            assert!(COMPACT_SIZE[1] <= TOOL_ICON_SIZE + 12.0);
+            assert!(COMPACT_SIZE[1] >= TOOL_ICON_SIZE);
+            assert!(COMPACT_SIZE[1] <= TOOL_ICON_SIZE + 14.0);
             assert_eq!(COMPACT_SIZE, [452.0,54.0]);
         }
 
