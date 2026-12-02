@@ -1,58 +1,55 @@
 # ScreenRust
 
-**A lightweight screen recorder and screenshot utility for Windows, built with Rust.**
+**A compact screen recorder and screenshot tool for Windows, built with Rust.**
 
-ScreenRust combines screen recording, screenshot capture, and customizable desktop controls in a compact Windows application.
-
-The project focuses on efficient screen capture, a responsive interface, low resource overhead, and straightforward everyday use.
+ScreenRust combines display and window recording, screenshot capture, and a movable toolbar in one Windows desktop application. It uses Windows graphics capture APIs and supports configurable video output and interface preferences.
 
 ## Features
 
-### Screen Recording
-- Capture an entire display or an application window.
-- GPU-assisted capture using Windows Graphics Capture.
-- H.264 and HEVC video encoding.
-- Adjustable frame rate and video bitrate.
-- Recording countdown and elapsed-time display.
-- Live captured-frame counter.
-- MP4 video output.
+### Screen recording
+
+- Capture a display or an application window.
+- Capture frames through Windows Graphics Capture / Direct3D 11.
+- Encode H.264 or HEVC video and save recordings as MP4.
+- Configure target frame rate, bitrate, cursor visibility, and output directory.
+- Start with a configurable countdown; display elapsed time and captured-frame count.
+- Hide the toolbar while recording and restore it without interrupting capture.
 
 ### Screenshots
-- Capture a selected rectangular region.
-- Capture the full primary display.
-- Copy captured images to the clipboard.
-- Save screenshots as PNG files.
-- Configure a separate screenshot output directory.
 
-### Desktop Interface
-- Compact, movable, single-row toolbar.
-- Windows system tray integration.
-- Hide and restore the toolbar without closing the application.
-- Four customizable color themes.
-- Adjustable interface fonts and text size.
+- Select a rectangular region of the screen or capture the full primary display.
+- Copy screenshots to the clipboard and save them as PNG files.
+- Choose a separate screenshot output directory.
+
+### Interface
+
+- Compact, single-row toolbar that can be moved on the desktop.
+- Windows notification-area (system tray) integration.
+- Four color themes and adjustable font and interface text size.
 - Chinese, English, and Spanish interface options.
-- Persistent application preferences.
+- Settings saved for future launches.
 
-### Keyboard Shortcuts
+## Keyboard shortcuts
 
 | Shortcut | Action |
-|---|---|
-| Alt+Z | Start screen recording |
-| Esc | Stop screen recording |
-| F1 | Show the recording toolbar |
-| Alt+A | Capture a selected region |
+| --- | --- |
+| `Alt+Z` | Start screen recording |
+| `Esc` | Stop screen recording |
+| `F1` | Show the toolbar |
+| `Alt+A` | Capture a selected region |
+| `Alt+Shift+A` | Capture the full primary display |
 
-Shortcuts and other preferences can be configured in the application.
+Some shortcuts can be changed in the settings. Global shortcuts may conflict with other applications.
 
-## Build from Source
+## Build from source
 
 ### Requirements
-- Windows
-- Rust and Cargo
-- Microsoft Visual C++ Build Tools
-- Windows SDK
 
-### Build
+- Windows
+- [Rust and Cargo](https://www.rust-lang.org/tools/install) (MSVC toolchain)
+- Microsoft C++ Build Tools and Windows SDK
+
+### Clone and build
 
 ```powershell
 git clone https://github.com/AJCnier/ScreenRust.git
@@ -60,36 +57,33 @@ cd ScreenRust
 cargo build --release
 ```
 
-The compiled application is located at:
+Run the resulting executable:
 
-`target/release/screenrust.exe`
+```text
+target\release\screenrust.exe
+```
 
-### Run Tests
+Run tests:
 
 ```powershell
 cargo test
 ```
 
-## Development Status
+The repository also contains a GitHub Actions Windows build workflow.
 
-**Current version: v0.17.0**
+## Project status
 
-ScreenRust is under active development.
+**Current version: 0.17.0**
 
-The project has passed its Windows build and automated test workflow on GitHub Actions. Performance and hardware compatibility may vary depending on the Windows environment, GPU, and graphics drivers.
+The Windows GitHub Actions build and automated tests have passed for v0.17.0. Hardware acceleration, capture compatibility, CPU use, and memory use depend on the machine and have not been established by cross-device benchmarks. ScreenRust remains under development.
 
-## Platform and Technology
+## Technology
 
-- **Language:** Rust
-- **Platform:** Microsoft Windows
-- **Interface:** egui / eframe
-- **Capture:** Windows Graphics Capture / Direct3D
-- **Continuous Integration:** GitHub Actions
-
-## Project Repository
-
-https://github.com/AJCnier/ScreenRust
+- Rust
+- egui / eframe
+- Windows Graphics Capture and Direct3D 11
+- Windows desktop integration APIs
 
 ## License
 
-No open-source license has been assigned yet.
+No license has been added to this repository. All rights are reserved unless a license is provided.
